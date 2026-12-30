@@ -25,7 +25,8 @@
     "name": "kotlin",
     "src.extra": [
       "src/scanner.c"
-    ]
+    ],
+    "prebuilt": true
   },
   {
     "name": "log",

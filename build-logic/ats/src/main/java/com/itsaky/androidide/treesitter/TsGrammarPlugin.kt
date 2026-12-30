@@ -31,9 +31,13 @@ class TsGrammarPlugin : Plugin<Project> {
   override fun apply(target: Project) {
     target.run {
       val grammars = target.readGrammars()
-      val (grammarName, srcExtra) = grammars.find {
+      val (grammarName, srcExtra, prebuilt) = grammars.find {
         it.name == project.name.substringAfterLast('-')
       }!!
+
+      if (prebuilt) {
+        return
+      }
 
       val grammarDir = objects.directoryProperty()
       grammarDir.set(rootProject.rootDir.resolve("grammars/$grammarName"))

@@ -22,10 +22,14 @@ import com.google.gson.annotations.SerializedName
 /**
  * Model for grammar entries in `grammars.json` file.
  *
+ * @property prebuilt Whether to build the `src/parser.c` that the grammar comes with, for one whose
+ *   `grammar.js` needs a newer CLI than `tree-sitter-lib` has. Its `LANGUAGE_VERSION` must be one that
+ *   the library supports.
  * @author Akash Yadav
  */
 data class TsGrammar(@SerializedName("name") val name: String,
-                     @SerializedName("src.extra") val srcExtra: List<String>
+                     @SerializedName("src.extra") val srcExtra: List<String>,
+                     @SerializedName("prebuilt") val prebuilt: Boolean = false
 ) {
 
     fun capitalizedName() = name.replaceFirstChar { it.titlecaseChar() }
