@@ -33,14 +33,13 @@ env:
   # APT
   ATS_SUDO: sudo
   ATS_APT_UPDATE: apt-get update
-  ATS_APT_UPGRADE: apt-get upgrade -y
-  ATS_APT_INSTALL: apt-get install
+  ATS_APT_INSTALL: apt-get install -y
   ATS_APT_DEPS: build-essential cargo nodejs cmake ninja-build
 
 jobs:
   build_release_apk:
     name: Build Release APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Cancel previous runs
         uses: styfle/cancel-workflow-action@0.12.1
@@ -62,7 +61,7 @@ jobs:
         with:
           ndk-version: r25
       - name: Install dependencies
-        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_UPGRADE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
+        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
       - name: Install Node packages
         run: |
           cd grammars/cpp && npm install && cd -
@@ -94,7 +93,7 @@ jobs:
 
   unit_test_debug:
     name: Run local tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -112,7 +111,7 @@ jobs:
         with:
           ndk-version: r25
       - name: Install dependencies
-        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_UPGRADE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
+        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
       - name: Install Node packages
         run: |
           cd grammars/cpp && npm install && cd -
@@ -140,7 +139,7 @@ jobs:
 
   publish:
     name: Publish release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [ build_release_apk, unit_test_debug ]
     if: ${{ always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build_release_apk.result == 'success' && needs.unit_test_debug.result == 'success' }}
     steps:
@@ -160,7 +159,7 @@ jobs:
         with:
           ndk-version: r25
       - name: Install dependencies
-        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_UPGRADE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
+        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
       - name: Install Node packages
         run: |
           cd grammars/cpp && npm install && cd -
@@ -198,7 +197,7 @@ jobs:
 
   publish_snapshots:
     name: Publish package snapshots
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [ build_release_apk ]
     if: ${{ always() && github.ref != 'refs/heads/main' && github.event_name != 'pull_request' && needs.build_release_apk.result == 'success' }}
     steps:
@@ -218,7 +217,7 @@ jobs:
         with:
           ndk-version: r25
       - name: Install dependencies
-        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_UPGRADE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
+        run: $ATS_SUDO $ATS_APT_UPDATE && $ATS_SUDO $ATS_APT_INSTALL $ATS_APT_DEPS
       - name: Install Node packages
         run: |
           cd grammars/cpp && npm install && cd -
